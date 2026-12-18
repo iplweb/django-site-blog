@@ -56,3 +56,44 @@ msgstr "Artykuły"
 #: models.py:31
 msgid "Article"
 msgstr "Artykuł"
+
+msgid "Language"
+msgstr "Język"
+
+msgid "Language of the title and the body above."
+msgstr "Język tytułu i treści powyżej."
+
+msgid "Show in other languages when not translated"
+msgstr "Pokazuj w innych językach, gdy brak tłumaczenia"
+
+msgid ""
+"When the site is displayed in a language this article has no translation "
+"for, show the original text. Uncheck to hide the article in that language."
+msgstr ""
+"Gdy strona jest wyświetlana w języku, na który artykuł nie ma tłumaczenia, "
+"pokaż tekst oryginalny. Odznacz, aby w takim języku artykuł był ukryty."
+
+msgid "This slug is already used by an article translation."
+msgstr "Ten slug jest już używany przez tłumaczenie artykułu."
+
+msgid "Address of the article in this language."
+msgstr "Adres artykułu w tym języku."
+
+msgid "Article translation"
+msgstr "Tłumaczenie artykułu"
+
+msgid "Article translations"
+msgstr "Tłumaczenia artykułu"
+
+msgid "The translation language must differ from the article language."
+msgstr "Język tłumaczenia musi być inny niż język artykułu."
+
+msgid "This slug is already used by another article."
+msgstr "Ten slug jest już używany przez inny artykuł."
+
+msgid ""
+"A translation cannot use the article's own language (%(language)s)."
+msgstr "Tłumaczenie nie może być w języku samego artykułu (%(language)s)."
+
+msgid "Only one translation per language (%(language)s)."
+msgstr "Dla każdego języka może być tylko jedno tłumaczenie (%(language)s)."

@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
+### Added
+
+- Language support. `Article.language` (defaults to the primary subtag of
+  `LANGUAGE_CODE`) and `Article.show_untranslated` (default `True`), plus a
+  new `ArticleTranslation` model (language, title, own slug, split body)
+  edited as an admin inline. Existing articles keep showing everywhere.
+- `ArticleQuerySet.visible_in_language()` and `ArticleQuerySet.with_slug()`;
+  `Article.localized()`, `local_title` / `local_slug` / `local_body`,
+  `is_visible_in_language()`; `get_absolute_url(language=None)`.
+- `ArticleDetailView` shows the version in the active language, hides
+  articles not meant for it, and redirects a slug of another language
+  version to the slug of the active one.
+- Polish translations of the new strings.
+- PyPI release workflow (`publish.yml`) using Trusted Publishing.
+
+### Changed
+
+- Migration `0002_languages`. On SQLite the two new `Article` columns are
+  added with plain `ALTER TABLE` (a table rebuild would make `SplitField`
+  inject `_article_body_excerpt` twice); other databases use the schema
+  editor.
+
 ## [0.2.2] - 2026-08-07
 
 ### Added
