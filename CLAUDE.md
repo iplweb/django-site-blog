@@ -107,7 +107,9 @@ CI (`.github/workflows/tests.yml`) tests:
 
 ## Migrations
 
-There is exactly one migration: `0001_initial.py`. It was regenerated from scratch at rename time (the four-migration history inherited from `iplweb/bpp` was discarded because this is the package's first standalone release, so there is no downstream migration graph to preserve). `0001_initial` captures every field on `Article`, including the `_article_body_excerpt` column that `model_utils.fields.SplitField` requires, the `sites` M2M, and the explicit `objects` / `on_site` managers in one `CreateModel`.
+`0002_languages.py` adds `Article.language`, `Article.show_untranslated` and `ArticleTranslation`. Its `Article` columns go through `SeparateDatabaseAndState` + `RunPython`: on SQLite `AddField` rebuilds the table from migration state and `SplitField` would inject `_article_body_excerpt` a second time, so SQLite gets a plain `ALTER TABLE ADD COLUMN`. `ArticleTranslation` (also a `SplitField`) uses the same state-only excerpt trick as `0001`.
+
+The first migration is `0001_initial.py`. It was regenerated from scratch at rename time (the four-migration history inherited from `iplweb/bpp` was discarded because this is the package's first standalone release, so there is no downstream migration graph to preserve). `0001_initial` captures every field on `Article`, including the `_article_body_excerpt` column that `model_utils.fields.SplitField` requires, the `sites` M2M, and the explicit `objects` / `on_site` managers in one `CreateModel`.
 
 `SiteblogConfig.default_auto_field = "django.db.models.BigAutoField"` is the **package's** pin, so the schema stays consistent regardless of what the consuming project sets for `DEFAULT_AUTO_FIELD`.
 

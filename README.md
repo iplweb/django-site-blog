@@ -39,6 +39,10 @@ gymnastics.
 - `Article.on_site` `CurrentSiteManager` for pure
   "current-site only" semantics when the empty-equals-all default isn't
   what you want.
+- Per-article language support: the article is written in one language
+  (`Article.language`), with optional translations (title, slug, body) into
+  other languages and a per-article switch whether to show the original in
+  languages it is not translated into.
 - Polish translation included; rest of the UI is `gettext_lazy`-ready.
 - Admin with `filter_horizontal`, `list_filter`, slug prepopulation.
 
@@ -129,6 +133,51 @@ For list / feed views in your own project, prefer this method over
 `Article.on_site` — the latter is a plain `CurrentSiteManager` and treats
 empty-M2M articles as invisible everywhere, which silently drops your
 "visible on every site" default.
+
+## Languages and translations
+
+Every article is written in one language — `Article.language`, defaulting
+to the primary subtag of `settings.LANGUAGE_CODE`. In the admin the
+"Article translations" inline adds a version in another language from
+`settings.LANGUAGES`: its own title, **its own slug** and its own body
+(split marker works the same way).
+
+`Article.show_untranslated` (default `True`) decides what happens in a
+language the article is not translated into:
+
+| `language` | translation | `show_untranslated` | shown in PL | shown in EN |
+|------------|-------------|---------------------|-------------|-------------|
+| `pl`       | —           | `True`              | Polish      | Polish      |
+| `pl`       | `en`        | any                 | Polish      | English     |
+| `pl`       | —           | `False`             | Polish      | hidden      |
+| `en`       | —           | `False`             | hidden      | English     |
+
+Language codes are compared by their primary subtag (`en-us` == `en`).
+
+API:
+
+- `Article.objects.visible_in_language(lang=None)` — articles to show in
+  `lang` (default: the active language). Chain it with `.published()` and
+  `.visible_on_site(site)`.
+- `Article.objects.with_slug(slug)` — match the article's slug or the slug of
+  any of its translations.
+- `article.localized(lang=None)` — a `LocalizedArticle` with `title`,
+  `slug`, `article_body`, `language` and `is_translation`: the translation
+  when there is one, otherwise the original.
+- `article.local_title`, `article.local_slug`, `article.local_body` — the
+  same for the active language, handy in templates
+  (`{{ article.local_body.excerpt|safe }}`).
+- `article.get_absolute_url(language=None)` uses the slug of that language.
+- `article.is_visible_in_language(lang=None)`.
+
+`ArticleDetailView` filters by the active language (so enable
+`LocaleMiddleware` or activate the language yourself) and accepts the slug
+of any language version; a slug of a version other than the one shown
+redirects (302) to the address in the active language. Prefetch
+`translations` when listing many articles.
+
+Slugs are unique across articles and translations together (validated in
+`clean()`, so in the admin and any `full_clean()` call).
 
 ## Settings
 
